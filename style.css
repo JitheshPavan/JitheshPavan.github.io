@@ -195,3 +195,32 @@ section { padding: 42px 0; }
  .section-nav { display: none; }
  .experience-list dd, .project-description { color: #333; }
 }
+
+/* Alternating full-width section surfaces with desktop side navigation. */
+.page-shell { width: min(calc(100% - 64px), 1376px); display: grid; grid-template-columns: 160px minmax(0, 1152px); gap: 48px; }
+.section-nav { top: 40px; z-index: 10; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 4px 0; border-bottom: 0; background: transparent; }
+.nav-label { display: block; }
+.section-nav a { padding: 8px 12px; border-bottom: 0; border-left: 2px solid transparent; }
+.section-nav a:hover, .section-nav a[aria-current="location"] { background: #232327; }
+#top, h2[id] { scroll-margin-top: 32px; }
+header, main > section, footer { padding-left: 32px; padding-right: 32px; }
+header { padding-top: 32px; background: #111113; }
+main > section:nth-of-type(odd) { background: #18181b; }
+main > section:nth-of-type(even) { background: #111113; }
+footer { padding-bottom: 24px; background: #18181b; }
+@media (max-width: 1039px) {
+ .page-shell { display: block; width: 100%; }
+ .section-nav { top: 0; flex-direction: row; justify-content: center; gap: clamp(4px, 2vw, 24px); padding: 8px 12px; background: #111113; border-bottom: 1px solid var(--rule); }
+ .section-nav a { padding: 8px 10px; border-left: 0; border-bottom: 2px solid transparent; }
+ .nav-label { display: none; }
+ main { padding-top: 0; }
+ #top, h2[id] { scroll-margin-top: 88px; }
+}
+@media (max-width: 700px) {
+ header, main > section, footer { padding-left: 20px; padding-right: 20px; }
+}
+@media print {
+ .page-shell { display: block; width: 100%; }
+ .section-nav { display: none; }
+ header, main > section:nth-of-type(n), footer { background: white; }
+}
