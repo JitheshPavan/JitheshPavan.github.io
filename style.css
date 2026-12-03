@@ -224,3 +224,14 @@ footer { padding-bottom: 24px; background: #18181b; }
  .section-nav { display: none; }
  header, main > section:nth-of-type(n), footer { background: white; }
 }
+
+/* Extend each surface to the viewport edge without widening its content. */
+header, main > section, footer {
+ --section-surface: #18181b;
+ box-shadow: 0 0 0 100vmax var(--section-surface);
+ clip-path: inset(0 -100vmax 0 0);
+}
+header, main > section:nth-of-type(even) { --section-surface: #111113; }
+@media print {
+ header, main > section, footer { box-shadow: none; clip-path: none; }
+}
