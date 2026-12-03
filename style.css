@@ -235,3 +235,17 @@ header, main > section:nth-of-type(even) { --section-surface: #111113; }
 @media print {
  header, main > section, footer { box-shadow: none; clip-path: none; }
 }
+
+/* Start directly with the profile; keep navigation at the side. */
+main { padding-top: 0; }
+@media (min-width: 701px) and (max-width: 1039px) {
+ .page-shell { display: grid; width: calc(100% - 40px); grid-template-columns: 140px minmax(0, 1fr); gap: 24px; }
+ .section-nav { top: 40px; flex-direction: column; justify-content: flex-start; gap: 4px; padding: 4px 0; background: transparent; border-bottom: 0; }
+ .section-nav a { padding: 8px 12px; border-bottom: 0; border-left: 2px solid transparent; }
+ .nav-label { display: block; }
+ #top, h2[id] { scroll-margin-top: 32px; }
+}
+@media (max-width: 700px) {
+ .section-nav { display: none; }
+ #top, h2[id] { scroll-margin-top: 20px; }
+}
