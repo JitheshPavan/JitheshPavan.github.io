@@ -146,3 +146,16 @@ footer p { margin: 0; }
   .back-top { display: none; }
   a { color: inherit; }
 }
+
+/* Company-first experience rows, with contributions alongside. */
+.experience-list > div { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 28px; margin: 0; padding: 24px 0; }
+.experience-list > div:first-child { padding-top: 0; }
+.experience-list > div + div { border-top: 1px solid var(--rule); }
+.experience-list > div:last-child { padding-bottom: 0; }
+.experience-list dt { padding: 0; }
+.experience-dates { display: block; font-size: .875rem; color: var(--muted); }
+.experience-list .job-title { margin: 4px 0 6px; }
+.experience-list .experience-project { margin-top: 0; }
+@media (max-width: 600px) {
+  .experience-list > div { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
